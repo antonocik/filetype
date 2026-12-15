@@ -1,0 +1,8 @@
+[package]
+name = "filetype"
+version = "0.1.0"
+edition = "2021"
+description = "Identify a file from its bytes: magic numbers, container subtypes and a text fallback."
+license = "MIT"
+
+[dependencies]
