@@ -8,61 +8,189 @@ pub struct Kind {
 }
 
 const fn kind(name: &'static str, extension: &'static str, mime: &'static str) -> Kind {
-    Kind { name, extension, mime }
+    Kind {
+        name,
+        extension,
+        mime,
+    }
 }
 
 /// Magic numbers that need nothing but a fixed offset.
 const RULES: &[(usize, &[u8], Kind)] = &[
-    (0, b"\x89PNG\r\n\x1a\n", kind("PNG image", "png", "image/png")),
+    (
+        0,
+        b"\x89PNG\r\n\x1a\n",
+        kind("PNG image", "png", "image/png"),
+    ),
     (0, b"\xff\xd8\xff", kind("JPEG image", "jpg", "image/jpeg")),
     (0, b"GIF87a", kind("GIF image", "gif", "image/gif")),
     (0, b"GIF89a", kind("GIF image", "gif", "image/gif")),
     (0, b"BM", kind("BMP image", "bmp", "image/bmp")),
     (0, b"II\x2a\x00", kind("TIFF image", "tif", "image/tiff")),
     (0, b"MM\x00\x2a", kind("TIFF image", "tif", "image/tiff")),
-    (0, b"\x00\x00\x01\x00", kind("ICO icon", "ico", "image/x-icon")),
+    (
+        0,
+        b"\x00\x00\x01\x00",
+        kind("ICO icon", "ico", "image/x-icon"),
+    ),
     (0, b"%PDF-", kind("PDF document", "pdf", "application/pdf")),
-    (0, b"%!PS", kind("PostScript document", "ps", "application/postscript")),
+    (
+        0,
+        b"%!PS",
+        kind("PostScript document", "ps", "application/postscript"),
+    ),
     (0, b"{\\rtf", kind("RTF document", "rtf", "application/rtf")),
-    (0, b"PK\x03\x04", kind("ZIP archive", "zip", "application/zip")),
-    (0, b"PK\x05\x06", kind("ZIP archive (empty)", "zip", "application/zip")),
-    (0, b"PK\x07\x08", kind("ZIP archive (spanned)", "zip", "application/zip")),
-    (0, b"\x1f\x8b", kind("gzip compressed", "gz", "application/gzip")),
-    (0, b"BZh", kind("bzip2 compressed", "bz2", "application/x-bzip2")),
-    (0, b"\xfd7zXZ\x00", kind("xz compressed", "xz", "application/x-xz")),
-    (0, b"\x28\xb5\x2f\xfd", kind("zstd compressed", "zst", "application/zstd")),
-    (0, b"\x04\x22\x4d\x18", kind("lz4 compressed", "lz4", "application/x-lz4")),
-    (0, b"7z\xbc\xaf\x27\x1c", kind("7-Zip archive", "7z", "application/x-7z-compressed")),
-    (0, b"Rar!\x1a\x07", kind("RAR archive", "rar", "application/vnd.rar")),
-    (0, b"\xed\xab\xee\xdb", kind("RPM package", "rpm", "application/x-rpm")),
-    (0, b"!<arch>", kind("ar archive (deb or static lib)", "a", "application/x-archive")),
-    (257, b"ustar", kind("tar archive", "tar", "application/x-tar")),
+    (
+        0,
+        b"PK\x03\x04",
+        kind("ZIP archive", "zip", "application/zip"),
+    ),
+    (
+        0,
+        b"PK\x05\x06",
+        kind("ZIP archive (empty)", "zip", "application/zip"),
+    ),
+    (
+        0,
+        b"PK\x07\x08",
+        kind("ZIP archive (spanned)", "zip", "application/zip"),
+    ),
+    (
+        0,
+        b"\x1f\x8b",
+        kind("gzip compressed", "gz", "application/gzip"),
+    ),
+    (
+        0,
+        b"BZh",
+        kind("bzip2 compressed", "bz2", "application/x-bzip2"),
+    ),
+    (
+        0,
+        b"\xfd7zXZ\x00",
+        kind("xz compressed", "xz", "application/x-xz"),
+    ),
+    (
+        0,
+        b"\x28\xb5\x2f\xfd",
+        kind("zstd compressed", "zst", "application/zstd"),
+    ),
+    (
+        0,
+        b"\x04\x22\x4d\x18",
+        kind("lz4 compressed", "lz4", "application/x-lz4"),
+    ),
+    (
+        0,
+        b"7z\xbc\xaf\x27\x1c",
+        kind("7-Zip archive", "7z", "application/x-7z-compressed"),
+    ),
+    (
+        0,
+        b"Rar!\x1a\x07",
+        kind("RAR archive", "rar", "application/vnd.rar"),
+    ),
+    (
+        0,
+        b"\xed\xab\xee\xdb",
+        kind("RPM package", "rpm", "application/x-rpm"),
+    ),
+    (
+        0,
+        b"!<arch>",
+        kind(
+            "ar archive (deb or static lib)",
+            "a",
+            "application/x-archive",
+        ),
+    ),
+    (
+        257,
+        b"ustar",
+        kind("tar archive", "tar", "application/x-tar"),
+    ),
     (0, b"\x7fELF", kind("ELF binary", "", "application/x-elf")),
-    (0, b"\x00asm", kind("WebAssembly module", "wasm", "application/wasm")),
-    (0, b"\xca\xfe\xba\xbe", kind("Java class file", "class", "application/java-vm")),
-    (0, b"SQLite format 3\x00", kind("SQLite database", "sqlite", "application/vnd.sqlite3")),
-    (0, b"\xd0\xcf\x11\xe0\xa1\xb1\x1a\xe1", kind("OLE2 compound document", "doc", "application/x-ole-storage")),
+    (
+        0,
+        b"\x00asm",
+        kind("WebAssembly module", "wasm", "application/wasm"),
+    ),
+    (
+        0,
+        b"\xca\xfe\xba\xbe",
+        kind("Java class file", "class", "application/java-vm"),
+    ),
+    (
+        0,
+        b"SQLite format 3\x00",
+        kind("SQLite database", "sqlite", "application/vnd.sqlite3"),
+    ),
+    (
+        0,
+        b"\xd0\xcf\x11\xe0\xa1\xb1\x1a\xe1",
+        kind("OLE2 compound document", "doc", "application/x-ole-storage"),
+    ),
     (0, b"ID3", kind("MP3 audio", "mp3", "audio/mpeg")),
     (0, b"OggS", kind("Ogg container", "ogg", "application/ogg")),
     (0, b"fLaC", kind("FLAC audio", "flac", "audio/flac")),
     (0, b"MThd", kind("MIDI file", "mid", "audio/midi")),
-    (0, b"\x1a\x45\xdf\xa3", kind("Matroska or WebM", "mkv", "video/x-matroska")),
+    (
+        0,
+        b"\x1a\x45\xdf\xa3",
+        kind("Matroska or WebM", "mkv", "video/x-matroska"),
+    ),
     (0, b"FLV\x01", kind("Flash video", "flv", "video/x-flv")),
-    (0, b"dex\n", kind("Dalvik executable", "dex", "application/x-dex")),
-    (0, b"\xd4\xc3\xb2\xa1", kind("pcap capture (little-endian)", "pcap", "application/vnd.tcpdump.pcap")),
-    (0, b"\xa1\xb2\xc3\xd4", kind("pcap capture (big-endian)", "pcap", "application/vnd.tcpdump.pcap")),
-    (0, b"\x0a\x0d\x0d\x0a", kind("pcapng capture", "pcapng", "application/x-pcapng")),
+    (
+        0,
+        b"dex\n",
+        kind("Dalvik executable", "dex", "application/x-dex"),
+    ),
+    (
+        0,
+        b"\xd4\xc3\xb2\xa1",
+        kind(
+            "pcap capture (little-endian)",
+            "pcap",
+            "application/vnd.tcpdump.pcap",
+        ),
+    ),
+    (
+        0,
+        b"\xa1\xb2\xc3\xd4",
+        kind(
+            "pcap capture (big-endian)",
+            "pcap",
+            "application/vnd.tcpdump.pcap",
+        ),
+    ),
+    (
+        0,
+        b"\x0a\x0d\x0d\x0a",
+        kind("pcapng capture", "pcapng", "application/x-pcapng"),
+    ),
     (0, b"wOFF", kind("WOFF font", "woff", "font/woff")),
     (0, b"wOF2", kind("WOFF2 font", "woff2", "font/woff2")),
     (0, b"OTTO", kind("OpenType font", "otf", "font/otf")),
-    (0, b"\x00\x01\x00\x00", kind("TrueType font", "ttf", "font/ttf")),
-    (0x8001, b"CD001", kind("ISO 9660 image", "iso", "application/x-iso9660-image")),
+    (
+        0,
+        b"\x00\x01\x00\x00",
+        kind("TrueType font", "ttf", "font/ttf"),
+    ),
+    (
+        0x8001,
+        b"CD001",
+        kind("ISO 9660 image", "iso", "application/x-iso9660-image"),
+    ),
 ];
 
 const MACHO_64: Kind = kind("Mach-O 64-bit binary", "", "application/x-mach-binary");
 const MACHO_32: Kind = kind("Mach-O 32-bit binary", "", "application/x-mach-binary");
 const MACHO_FAT: Kind = kind("Mach-O universal binary", "", "application/x-mach-binary");
-const PE: Kind = kind("PE executable (Windows)", "exe", "application/vnd.microsoft.portable-executable");
+const PE: Kind = kind(
+    "PE executable (Windows)",
+    "exe",
+    "application/vnd.microsoft.portable-executable",
+);
 const TEXT: Kind = kind("text", "txt", "text/plain");
 
 /// What the file looks like, judged only by its bytes.
@@ -182,7 +310,11 @@ mod tests {
         let mut dos = vec![0u8; 0x80];
         dos[0..2].copy_from_slice(b"MZ");
         dos[0x3c..0x40].copy_from_slice(&0x40u32.to_le_bytes());
-        assert_eq!(name(&dos), "unknown", "MZ without PE signature is not an exe");
+        assert_eq!(
+            name(&dos),
+            "unknown",
+            "MZ without PE signature is not an exe"
+        );
 
         dos[0x40..0x44].copy_from_slice(b"PE\0\0");
         assert_eq!(name(&dos), "PE executable (Windows)");
@@ -234,7 +366,11 @@ mod tests {
         for &(offset, magic, found) in RULES {
             assert!(!magic.is_empty(), "{} has an empty magic", found.name);
             // ISO 9660 keeps its signature at 0x8001, so the bound is the deepest rule we ship.
-            assert!(offset + magic.len() <= 0x8100, "{} sits too deep", found.name);
+            assert!(
+                offset + magic.len() <= 0x8100,
+                "{} sits too deep",
+                found.name
+            );
             assert!(!found.mime.is_empty(), "{} has no mime type", found.name);
         }
     }

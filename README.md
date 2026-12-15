@@ -1,5 +1,7 @@
 # filetype
 
+[![CI](https://github.com/antonocik/filetype/actions/workflows/ci.yml/badge.svg)](https://github.com/antonocik/filetype/actions/workflows/ci.yml)
+
 Identify a file from its first bytes, the way `file(1)` does it: magic numbers,
 container subtypes, and a text fallback.
 
